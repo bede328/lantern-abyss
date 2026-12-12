@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Abyss — Roguelike Deckbuilder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="backdrop" aria-hidden="true">
+      <div class="godray ray-a"></div><div class="godray ray-b"></div><div class="godray ray-c"></div>
+      <div class="plankton" id="plankton"></div>
+      <svg id="cave-silhouette" viewBox="0 0 1280 800" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,800 L0,640 Q140,590 300,650 Q470,710 640,660 Q830,600 1010,665 Q1160,715 1280,660 L1280,800 Z" fill="#04222b"/>
+        <path d="M0,0 L1280,0 L1280,54 Q1080,110 900,60 Q700,10 500,64 Q300,116 120,62 Q50,42 0,70 Z" fill="#03161d" opacity=".85"/>
+        <path d="M60,800 Q90,690 60,620 Q120,700 130,800 Z M1140,800 Q1160,680 1120,600 Q1200,690 1215,800 Z" fill="#06303a"/>
+      </svg>
+      <div class="coral coral-left"></div><div class="coral coral-right"></div>
+    </div>
+    <header id="topbar">
+      <div class="brand"><span class="brand-lantern">✦</span> LANTERN ABYSS</div>
+      <div class="stat hp-stat" id="hp-stat" title="Health">♥ <b id="hp-text">72/72</b><span class="hp-track"><span id="hp-fill"></span></span></div>
+      <div class="stat" id="gold-stat" title="Gold">● <b id="gold-text">99</b> gold</div>
+      <div class="stat" id="deck-stat" title="Cards in your deck">▦ Deck <b id="deck-count">10</b></div>
+      <div class="stat" id="act-stat">Act I · Floor 1</div>
+      <div id="relic-tray" title="Relics"></div>
+      <button id="sound-btn" class="icon-btn" title="Toggle sound">♪</button>
+      <button id="help-btn" class="icon-btn" title="How to play">?</button>
+    </header>
+    <main id="screen"></main>
+    <div id="toast" role="status"></div>
+    <div id="help-modal" class="hidden">
+      <div class="help-card">
+        <h2>How to keep the light</h2>
+        <p>You are the last lantern-keeper of a drowned lighthouse. Dive through
+        <b>three acts</b> of branching sea-caves, build a deck of light, tide and
+        anchor cards, and face the <b>Leviathan</b> that swallowed the dawn.</p>
+        <ul>
+          <li><b>Click a card</b> (or press <b>1–5</b>), then click an enemy for attacks. Skills and powers play at once.</li>
+          <li>You have <b>3 energy</b> and draw <b>5 cards</b> each turn. <b>E</b> or <b>Space</b> ends the turn.</li>
+          <li>Read each enemy's <b>intent</b> above it: ⚔ damage, 🛡 block, ↑ buff, ☠ curse.</li>
+          <li><b>Block</b> absorbs damage. <b>Burn</b> ticks every turn, <b>Weak</b> cuts attacks, <b>Vulnerable</b> takes +50%.</li>
+          <li>Win fights to draft 1 of 3 cards. Elites guard relics. Shops, rests and strange events line the map.</li>
+          <li>Death ends the run — every dive is seeded, so the same seed is the same sea.</li>
+        </ul>
+        <button class="big-btn" id="help-close">Back to the dive</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
